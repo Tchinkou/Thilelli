@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thilelli Propre – Services de nettoyage à domicile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --mint: #3ecfb2;
+      --mint-dark: #28a891;
+      --cream: #faf8f4;
+      --navy: #1a2340;
+      --navy-light: #253055;
+      --text: #2d2d2d;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --gold: #d4a843;
+      --shadow: 0 20px 60px rgba(26,35,64,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(26,35,64,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.18);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span { color: var(--mint); }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    nav ul a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--mint); }
+
+    .nav-cta {
+      background: var(--mint);
+      color: var(--navy) !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #0f1a35 60%, #162a45 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(62,207,178,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(62,207,178,0.15);
+      border: 1px solid rgba(62,207,178,0.4);
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--mint);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 38px;
+      max-width: 500px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--mint);
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(62,207,178,0.35);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: fadeIn 1.2s ease both 0.3s;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 36px;
+      width: 320px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .price-tag {
+      margin-top: 20px;
+      background: var(--mint);
+      color: var(--navy);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section {
+      padding: 90px 6%;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+    }
+
+    /* ── FORMULES ── */
+    .formules {
+      background: var(--navy);
+    }
+
+    .formules .section-title { color: var(--white); }
+    .formules .section-sub { color: rgba(255,255,255,0.6); }
+    .formules .section-label { color: var(--gold); }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    .card.featured {
+      border-color: var(--mint);
+      background: rgba(62,207,178,0.08);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--mint);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .card-icon { font-size: 2.2rem; margin-bottom: 16px; }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .card ul li {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.93rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card ul li::before {
+      content: '✓';
+      color: var(--mint);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--mint);
+    }
+
+    .card-price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .card-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 6px;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+
+    .service-body {
+      padding: 24px;
+    }
+
+    .service-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .service-body p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--mint);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── PROMO BANNER ── */
+    .promo {
+      background: linear-gradient(120deg, var(--mint-dark) 0%, var(--mint) 100%);
+      padding: 70px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .promo h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .promo p {
+      color: var(--navy);
+      opacity: 0.8;
+      font-size: 1rem;
+      max-width: 480px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .promo .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      white-space: nowrap;
+      transition: all 0.25s;
+    }
+
+    .promo .btn-navy:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    /* ── ENGAGEMENTS ── */
+    .engagements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .eng-card {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .eng-card:hover { transform: translateY(-4px); }
+
+    .eng-icon {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+
+    .eng-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .eng-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ── DEVIS ── */
+    .devis-section {
+      background: var(--navy);
+      padding: 90px 6%;
+    }
+
+    .devis-section .section-title { color: var(--white); }
+    .devis-section .section-sub { color: rgba(255,255,255,0.6); }
+    .devis-section .section-label { color: var(--gold); }
+
+    .devis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .devis-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--mint);
+    }
+
+    .form-group select option { background: var(--navy); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--mint);
+      color: var(--navy);
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .devis-info { padding-top: 20px; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .info-icon {
+      width: 50px; height: 50px;
+      background: rgba(62,207,178,0.15);
+      border: 1px solid rgba(62,207,178,0.3);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .info-text h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .info-text p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1628;
+      padding: 50px 6% 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo { font-size: 1.3rem; }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    .footer-links h4 {
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links ul { list-style: none; }
+    .footer-links ul li { margin-bottom: 10px; }
+    .footer-links ul a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-links ul a:hover { color: var(--mint); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.82rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .hero-visual { display: none; }
+      .devis-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding-top: 100px; }
+      .hero h1 { font-size: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .promo { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Thilelli <span>Propre</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#formules">Formules</a></li>
+      <li><a href="#engagements">Nos valeurs</a></li>
+      <li><a href="#devis" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Services personnalisés à domicile</div>
+      <h1>Un intérieur <em>impeccable</em>,<br>signé Thilelli</h1>
+      <p>Bouaichi Thilelli vous propose des prestations de nettoyage sur-mesure, avec soin, professionnalisme et des produits écoresponsables. Votre confort, notre priorité.</p>
+      <div class="hero-btns">
+        <a href="#devis" class="btn-primary">Demander un devis</a>
+        <a href="tel:+213000000000" class="btn-outline">📞 Nous appeler</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-icon">🏡</div>
+        <h3>Bouaichi Thilelli</h3>
+        <p>Spécialiste du nettoyage à domicile – à votre service 7j/7</p>
+        <div class="price-tag">−50% crédit d'impôt*</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULES -->
+  <section class="section formules" id="formules">
+    <div class="section-label">Nos offres</div>
+    <h2 class="section-title">Des formules adaptées<br>à chaque foyer</h2>
+    <p class="section-sub">Choisissez la formule qui correspond à vos besoins et à votre budget, avec un tarif réduit de 50% grâce au crédit d'impôt.</p>
+
+    <div class="cards-row">
+      <!-- Classique -->
+      <div class="card">
+        <div class="card-icon">🧹</div>
+        <h3>Formule Classique</h3>
+        <ul>
+          <li>Dépoussiérage complet</li>
+          <li>Lavage des sols</li>
+          <li>Nettoyage salle de bain</li>
+          <li>Nettoyage cuisine</li>
+          <li>Nettoyage électroménager</li>
+          <li>Lavage des vitres</li>
+          <li>Huiles essentielles en fin de prestation</li>
+        </ul>
+        <div class="card-price">15,99 € <small>TTC/h</small></div>
+        <div class="card-note">*Après crédit d'impôt de 50%</div>
+      </div>
+
+      <!-- Premium -->
+      <div class="card featured">
+        <div class="card-badge">Populaire</div>
+        <div class="card-icon">✨</div>
+        <h3>Formule Premium</h3>
+        <ul>
+          <li>Tout le Classique inclus</li>
+          <li>Aspiration haute précision</li>
+          <li>Nettoyage des plinthes</li>
+          <li>Désinfection approfondie</li>
+          <li>Produits écoresponsables</li>
+          <li>Rapport d'intervention fourni</li>
+          <li>Huiles essentielles premium</li>
+        </ul>
+        <div class="card-price">22,05 € <small>TTC/h</small></div>
+        <div class="card-note">*Après crédit d'impôt de 50%</div>
+      </div>
+
+      <!-- Repassage -->
+      <div class="card">
+        <div class="card-icon">👗</div>
+        <h3>Repassage Sur-Mesure</h3>
+        <ul>
+          <li>Repassage linge de maison</li>
+          <li>Pliage soigné du linge</li>
+          <li>Rangement à la demande</li>
+          <li>Chemises, robes, costumes</li>
+          <li>Linge de lit et de table</li>
+        </ul>
+        <div class="card-price">Sur devis</div>
+        <div class="card-note">Tarif selon quantité</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-label">Ce que nous faisons</div>
+    <h2 class="section-title">Tous nos services<br>pour particuliers</h2>
+    <p class="section-sub">De l'entretien quotidien aux interventions spécialisées, Thilelli Propre s'adapte à tous vos besoins.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-img">🪟</div>
+        <div class="service-body">
+          <h3>Nettoyage de vitres & baies vitrées</h3>
+          <p>Carreaux impeccables et logement plus lumineux grâce à un nettoyage professionnel de vos vitres, baies et vérandas.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">🛋️</div>
+        <div class="service-body">
+          <h3>Nettoyage de canapé à domicile</h3>
+          <p>Désinfection et entretien de vos canapés pour un intérieur sain, propre et accueillant.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">🏡</div>
+        <div class="service-body">
+          <h3>Gîte, Chambre d'hôtes & Airbnb</h3>
+          <p>Remise en état rapide et soignée entre chaque locataire pour une expérience client parfaite.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">🌿</div>
+        <div class="service-body">
+          <h3>Entretien d'espaces verts</h3>
+          <p>Tonte, taille, désherbage : donnez une nouvelle vie à votre jardin avec notre équipe expérimentée.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">🚗</div>
+        <div class="service-body">
+          <h3>Nettoyage de véhicule</h3>
+          <p>Nettoyage intérieur et extérieur de votre voiture ou utilitaire pour un résultat brillant et impeccable.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-img">🔧</div>
+        <div class="service-body">
+          <h3>Bricolage & petits travaux</h3>
+          <p>Montage de meubles, remplacement de robinets et petites interventions du quotidien à votre domicile.</p>
+          <a href="#devis" class="service-link">Demander un devis →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <div class="promo">
+    <div>
+      <h2>−50% sur tous nos services !</h2>
+      <p>Grâce à l'avance immédiate du crédit d'impôt de l'URSSAF, bénéficiez de 50% de réduction sur l'ensemble des prestations réalisées à votre domicile par Thilelli Propre.</p>
+    </div>
+    <a href="#devis" class="btn-navy">En profiter maintenant</a>
+  </div>
+
+  <!-- ENGAGEMENTS -->
+  <section class="section" id="engagements">
+    <div class="section-label">Nos engagements</div>
+    <h2 class="section-title">Pourquoi choisir<br>Thilelli Propre ?</h2>
+    <p class="section-sub">Des valeurs fortes au cœur de chaque intervention : écologie, respect et qualité sans compromis.</p>
+
+    <div class="engagements-grid">
+      <div class="eng-card">
+        <div class="eng-icon">🌱</div>
+        <h3>Produits Écoresponsables</h3>
+        <p>Nous utilisons uniquement des produits naturels et certifiés pour préserver votre santé et l'environnement.</p>
+      </div>
+      <div class="eng-card">
+        <div class="eng-icon">⏰</div>
+        <h3>Disponible 7j/7</h3>
+        <p>Nous nous adaptons à votre emploi du temps et intervenons aux horaires qui vous conviennent le mieux.</p>
+      </div>
+      <div class="eng-card">
+        <div class="eng-icon">💬</div>
+        <h3>À votre écoute</h3>
+        <p>Un service client réactif par téléphone et e-mail pour répondre à toutes vos questions et demandes.</p>
+      </div>
+      <div class="eng-card">
+        <div class="eng-icon">🏅</div>
+        <h3>Qualité garantie</h3>
+        <p>Équipe formée, matériel professionnel et supervision rigoureuse pour des résultats irréprochables.</p>
+      </div>
+      <div class="eng-card">
+        <div class="eng-icon">🗺️</div>
+        <h3>Zone d'intervention</h3>
+        <p>Nous intervenons dans toute la région et adaptons nos déplacements selon vos besoins.</p>
+      </div>
+      <div class="eng-card">
+        <div class="eng-icon">🤝</div>
+        <h3>Devis 100% Gratuit</h3>
+        <p>Obtenez une estimation précise et sans engagement en quelques minutes, sur place ou par photos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVIS -->
+  <section class="devis-section" id="devis">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Votre devis en 5 minutes</h2>
+    <p class="section-sub">Remplissez le formulaire ci-dessous et nous vous recontactons rapidement !</p>
+
+    <div class="devis-grid">
+      <div class="devis-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom" />
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="votre@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+213 000 000 000" />
+        </div>
+        <div class="form-group">
+          <label>Adresse</label>
+          <input type="text" placeholder="Votre adresse complète" />
+        </div>
+        <div class="form-group">
+          <label>Service souhaité</label>
+          <select>
+            <option value="">Choisissez un service</option>
+            <option>Formule Classique</option>
+            <option>Formule Premium</option>
+            <option>Repassage</option>
+            <option>Nettoyage de vitres</option>
+            <option>Nettoyage de canapé</option>
+            <option>Gîte / Airbnb</option>
+            <option>Entretien espace vert</option>
+            <option>Nettoyage véhicule</option>
+            <option>Bricolage / Petits travaux</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date souhaitée & message</label>
+          <textarea placeholder="Précisez la date, les horaires ou tout autre détail utile..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="alert('✅ Votre demande a bien été envoyée ! Thilelli vous contactera sous 24h.')">Envoyer ma demande →</button>
+      </div>
+
+      <div class="devis-info">
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h4>Par téléphone</h4>
+            <p>Appelez directement Bouaichi Thilelli pour un devis immédiat et personnalisé.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📸</div>
+          <div class="info-text">
+            <h4>Devis par photo</h4>
+            <p>Envoyez des photos de votre espace et recevez une estimation précise en quelques minutes.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🏠</div>
+          <div class="info-text">
+            <h4>Estimation sur place</h4>
+            <p>Nous nous déplaçons gratuitement pour évaluer vos besoins et vous proposer la meilleure offre.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">⚡</div>
+          <div class="info-text">
+            <h4>Réponse rapide</h4>
+            <p>Nos équipes vous recontactent dans les 24h pour confirmer votre intervention.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Thilelli <span>Propre</span></div>
+        <p>Services de nettoyage à domicile professionnels et écoresponsables par Bouaichi Thilelli.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Ménage & Repassage</a></li>
+          <li><a href="#services">Nettoyage vitres</a></li>
+          <li><a href="#services">Gîte & Airbnb</a></li>
+          <li><a href="#services">Espaces verts</a></li>
+          <li><a href="#services">Véhicules</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#formules">Nos formules</a></li>
+          <li><a href="#engagements">Nos valeurs</a></li>
+          <li><a href="#devis">Devis gratuit</a></li>
+          <li><a href="#">Crédit d'impôt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Thilelli Propre – Bouaichi Thilelli. Tous droits réservés.</p>
+      <p>Conçu avec 💚 pour un intérieur impeccable</p>
+    </div>
+  </footer>
+
+</body>
+</html>
